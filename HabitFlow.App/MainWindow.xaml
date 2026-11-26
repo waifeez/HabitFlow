@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:tb="http://www.hardcodet.net/taskbar"
         Title="HabitFlow" Width="480" Height="780" MinWidth="440" MinHeight="580"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource MaterialDesignPaper}"
@@ -13,6 +14,17 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
+
+        <!-- Значок в системном трее -->
+        <tb:TaskbarIcon x:Name="Tray" ToolTipText="HabitFlow" TrayMouseDoubleClick="Tray_DoubleClick">
+            <tb:TaskbarIcon.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Открыть" Click="Open_Click" />
+                    <Separator />
+                    <MenuItem Header="Выход" Click="Exit_Click" />
+                </ContextMenu>
+            </tb:TaskbarIcon.ContextMenu>
+        </tb:TaskbarIcon>
 
         <!-- Шапка: дата, прогресс за день, уровень -->
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
@@ -291,6 +303,36 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка «Настройки» -->
+            <TabItem Header="Настройки">
+                <Grid x:Name="SettingsRoot" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Напоминания" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Margin="0,4,0,12" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
+                                   Text="Раз в день, в указанное время, приложение напомнит о неотмеченных привычках." />
+
+                        <CheckBox Content="Напоминать о неотмеченных привычках"
+                                  IsChecked="{Binding ReminderEnabled}" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0"
+                                    IsEnabled="{Binding ReminderEnabled}">
+                            <TextBlock Text="Время:" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <ComboBox Width="60" ItemsSource="{Binding Hours}"
+                                      SelectedItem="{Binding ReminderHour}" ItemStringFormat="D2" />
+                            <TextBlock Text=":" VerticalAlignment="Center" Margin="6,0" FontSize="16" />
+                            <ComboBox Width="60" ItemsSource="{Binding Minutes}"
+                                      SelectedItem="{Binding ReminderMinute}" ItemStringFormat="D2" />
+                        </StackPanel>
+
+                        <Button Content="Проверить уведомление" HorizontalAlignment="Left" Margin="0,20,0,0"
+                                Click="TestNotification_Click" />
+
+                        <TextBlock Margin="0,24,0,0" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
+                                   Text="При сворачивании окно уходит в системный трей. Чтобы напоминания работали, приложение должно оставаться запущенным. Закрыть его полностью можно через меню значка в трее («Выход») или кнопкой закрытия окна." />
+                    </StackPanel>
                 </Grid>
             </TabItem>
         </TabControl>
