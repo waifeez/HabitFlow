@@ -19,6 +19,8 @@ public partial class MainWindow : Window
         DataContext = _vm;
         SettingsRoot.DataContext = new SettingsViewModel(_settings);
 
+        ThemeService.Apply(_settings.DarkTheme);
+
         Tray.Icon = TrayIconFactory.Create();
         _reminders = new ReminderService(_settings, Tray);
         _reminders.Start();

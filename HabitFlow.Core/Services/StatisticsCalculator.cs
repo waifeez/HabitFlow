@@ -70,4 +70,16 @@ public static class StatisticsCalculator
 
         return scheduled == 0 ? 0 : (int)Math.Round(done * 100.0 / scheduled);
     }
+
+    // День недели (0 = понедельник ... 6 = воскресенье), в который сделано больше всего отметок.
+    // Если отметок нет, возвращает null; при равенстве выбирается более ранний день недели.
+    public static int? MostActiveWeekday(IReadOnlyDictionary<DateOnly, int> countsByDay)
+    {
+        var totals = new int[7];
+        foreach (var (date, count) in countsByDay)
+            totals[((int)date.DayOfWeek + 6) % 7] += count;
+
+        var max = totals.Max();
+        return max == 0 ? null : Array.IndexOf(totals, max);
+    }
 }

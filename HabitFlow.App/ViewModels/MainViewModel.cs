@@ -12,11 +12,13 @@ namespace HabitFlow.App.ViewModels;
 public partial class MainViewModel : ObservableObject
 {
     private static readonly string[] DayNames = { "Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс" };
+    private static readonly string[] FullDayNames =
+        { "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье" };
 
-    // от пустой клетки к самой насыщенной
+    // от пустой клетки к самой насыщенной (первый цвет полупрозрачный, чтобы подходил к обеим темам)
     private static readonly Brush[] HeatBrushes =
     {
-        MakeBrush("#EEEEEE"), MakeBrush("#D1C4E9"), MakeBrush("#B39DDB"),
+        MakeBrush("#40808080"), MakeBrush("#D1C4E9"), MakeBrush("#B39DDB"),
         MakeBrush("#7E57C2"), MakeBrush("#512DA8")
     };
 
@@ -43,11 +45,14 @@ public partial class MainViewModel : ObservableObject
     public string TodayText =>
         DateTime.Today.ToString("d MMMM", new CultureInfo("ru-RU"));
 
+    public string Quote => QuoteProvider.ForDate(Today);
+
     public int XpPerLevel => LevelCalculator.XpPerLevel;
 
     [ObservableProperty] private string newHabitName = string.Empty;
     [ObservableProperty] private string selectedEmoji = "✅";
     [ObservableProperty] private string summary = string.Empty;
+    [ObservableProperty] private double dayProgress;
     [ObservableProperty] private string addError = string.Empty;
     [ObservableProperty] private string notice = string.Empty;
     [ObservableProperty] private string achievementsSummary = string.Empty;
@@ -58,6 +63,8 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private int statLongestStreak;
     [ObservableProperty] private int statHabitCount;
     [ObservableProperty] private string statCompletion = "0%";
+    [ObservableProperty] private string statBestDay = "—";
+    [ObservableProperty] private string statTopHabit = "—";
 
     private static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
 
@@ -93,7 +100,15 @@ public partial class MainViewModel : ObservableObject
 
         var scheduled = Habits.Count(h => h.IsScheduledToday);
         var done = Habits.Count(h => h.IsScheduledToday && h.IsDoneToday);
-        Summary = $"{done} из {scheduled} на сегодня";
+
+        DayProgress = scheduled == 0 ? 0 : 100.0 * done / scheduled;
+        Summary = Habits.Count == 0
+            ? "Добавьте первую привычку"
+            : scheduled == 0
+                ? "На сегодня привычек нет"
+                : done == scheduled
+                    ? "🎉 Все привычки на сегодня выполнены!"
+                    : $"{done} из {scheduled} на сегодня";
 
         var totalChecks = habits.Sum(h => h.Logs.Count);
         var xp = LevelCalculator.Xp(totalChecks);
@@ -123,6 +138,12 @@ public partial class MainViewModel : ObservableObject
             ? 0
             : inputs.Max(i => StatisticsCalculator.LongestStreak(i.Dates, i.Days));
         StatCompletion = StatisticsCalculator.CompletionPercent(inputs, today) + "%";
+
+        var bestDay = StatisticsCalculator.MostActiveWeekday(counts);
+        StatBestDay = bestDay is null ? "—" : FullDayNames[bestDay.Value];
+
+        var top = habits.OrderByDescending(h => h.Logs.Count).FirstOrDefault();
+        StatTopHabit = top is null || top.Logs.Count == 0 ? "—" : $"{top.Emoji} {top.Name}";
 
         // последние 7 дней
         var week = Enumerable.Range(0, 7).Select(i => today.AddDays(i - 6)).ToList();

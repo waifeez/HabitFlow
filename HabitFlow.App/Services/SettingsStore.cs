@@ -8,6 +8,7 @@ public class AppSettings
     public bool ReminderEnabled { get; set; } = true;
     public int ReminderHour { get; set; } = 20;
     public int ReminderMinute { get; set; } = 0;
+    public bool DarkTheme { get; set; } = false;
 }
 
 // Настройки хранятся в %LocalAppData%\HabitFlow\settings.json

@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:tb="http://www.hardcodet.net/taskbar"
-        Title="HabitFlow" Width="480" Height="780" MinWidth="440" MinHeight="580"
+        Title="HabitFlow" Width="480" Height="820" MinWidth="440" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource MaterialDesignPaper}"
         TextElement.Foreground="{DynamicResource MaterialDesignBody}"
@@ -26,26 +26,42 @@
             </tb:TaskbarIcon.ContextMenu>
         </tb:TaskbarIcon>
 
-        <!-- Шапка: дата, прогресс за день, уровень -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,12">
-            <Grid>
-                <TextBlock Text="Сегодня" FontSize="26" FontWeight="SemiBold" />
-                <TextBlock Text="{Binding TodayText}" HorizontalAlignment="Right"
-                           VerticalAlignment="Bottom" Opacity="0.7" />
-            </Grid>
-            <TextBlock Text="{Binding Summary}" Margin="0,4,0,12" Opacity="0.7" />
-            <Grid>
-                <TextBlock Text="{Binding Level, StringFormat=Уровень {0}}" FontWeight="SemiBold" />
-                <TextBlock HorizontalAlignment="Right" Opacity="0.7">
-                    <Run Text="{Binding XpIntoLevel, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding XpPerLevel, Mode=OneWay}" /><Run Text=" XP" />
-                </TextBlock>
-            </Grid>
-            <ProgressBar Margin="0,6,0,0" Height="8" Minimum="0"
-                         Maximum="{Binding XpPerLevel}" Value="{Binding XpIntoLevel}" />
-        </StackPanel>
+        <!-- Шапка: дата, фраза дня, прогресс за день, уровень -->
+        <Border Grid.Row="0" CornerRadius="12" Padding="16" Margin="0,0,0,12">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#512DA8" Offset="0" />
+                    <GradientStop Color="#7E57C2" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <Grid>
+                    <TextBlock Text="Сегодня" FontSize="26" FontWeight="SemiBold" Foreground="White" />
+                    <TextBlock Text="{Binding TodayText}" HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom" Foreground="White" Opacity="0.8" />
+                </Grid>
+                <TextBlock Text="{Binding Quote}" Margin="0,4,0,12" Foreground="White" Opacity="0.85"
+                           FontStyle="Italic" FontSize="12" TextWrapping="Wrap" />
+
+                <TextBlock Text="{Binding Summary}" Foreground="White" FontWeight="SemiBold" />
+                <ProgressBar Margin="0,6,0,14" Height="6" Minimum="0" Maximum="100"
+                             Value="{Binding DayProgress}" Foreground="#A5D6A7" Background="#33FFFFFF"
+                             BorderThickness="0" />
+
+                <Grid>
+                    <TextBlock Text="{Binding Level, StringFormat=Уровень {0}}" Foreground="White" />
+                    <TextBlock HorizontalAlignment="Right" Foreground="White" Opacity="0.8">
+                        <Run Text="{Binding XpIntoLevel, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding XpPerLevel, Mode=OneWay}" /><Run Text=" XP" />
+                    </TextBlock>
+                </Grid>
+                <ProgressBar Margin="0,6,0,0" Height="6" Minimum="0"
+                             Maximum="{Binding XpPerLevel}" Value="{Binding XpIntoLevel}"
+                             Foreground="White" Background="#33FFFFFF" BorderThickness="0" />
+            </StackPanel>
+        </Border>
 
         <!-- Плашка о новом достижении -->
-        <Border Grid.Row="1" Margin="0,0,0,8" Padding="10,8" CornerRadius="6" Background="#E8F5E9">
+        <Border Grid.Row="1" Margin="0,0,0,8" Padding="10,8" CornerRadius="6" Background="#2243A047">
             <Border.Style>
                 <Style TargetType="Border">
                     <Setter Property="Visibility" Value="Visible" />
@@ -56,7 +72,8 @@
                     </Style.Triggers>
                 </Style>
             </Border.Style>
-            <TextBlock Text="{Binding Notice}" Foreground="#1B5E20" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Notice}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MaterialDesignBody}" />
         </Border>
 
         <TabControl Grid.Row="2">
@@ -166,29 +183,48 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
                     <StackPanel>
                         <!-- Карточки с итогами -->
-                        <UniformGrid Columns="4" Margin="0,0,0,20">
-                            <Border Background="#F3EFFA" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+                        <UniformGrid Columns="4" Margin="0,0,0,8">
+                            <Border Background="#227E57C2" CornerRadius="8" Padding="10" Margin="0,0,6,0">
                                 <StackPanel>
                                     <TextBlock Text="{Binding StatTotalChecks}" FontSize="24" FontWeight="SemiBold" />
                                     <TextBlock Text="Всего отметок" FontSize="11" Opacity="0.7" TextWrapping="Wrap" />
                                 </StackPanel>
                             </Border>
-                            <Border Background="#F3EFFA" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+                            <Border Background="#227E57C2" CornerRadius="8" Padding="10" Margin="0,0,6,0">
                                 <StackPanel>
                                     <TextBlock Text="{Binding StatLongestStreak}" FontSize="24" FontWeight="SemiBold" />
                                     <TextBlock Text="Лучшая серия, дн." FontSize="11" Opacity="0.7" TextWrapping="Wrap" />
                                 </StackPanel>
                             </Border>
-                            <Border Background="#F3EFFA" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+                            <Border Background="#227E57C2" CornerRadius="8" Padding="10" Margin="0,0,6,0">
                                 <StackPanel>
                                     <TextBlock Text="{Binding StatCompletion}" FontSize="24" FontWeight="SemiBold" />
                                     <TextBlock Text="Выполнение за 30 дн." FontSize="11" Opacity="0.7" TextWrapping="Wrap" />
                                 </StackPanel>
                             </Border>
-                            <Border Background="#F3EFFA" CornerRadius="8" Padding="10">
+                            <Border Background="#227E57C2" CornerRadius="8" Padding="10">
                                 <StackPanel>
                                     <TextBlock Text="{Binding StatHabitCount}" FontSize="24" FontWeight="SemiBold" />
                                     <TextBlock Text="Привычек" FontSize="11" Opacity="0.7" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <UniformGrid Columns="2" Margin="0,0,0,20">
+                            <Border Background="#227E57C2" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding StatBestDay}" FontSize="16" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="Самый активный день недели" FontSize="11" Opacity="0.7"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#227E57C2" CornerRadius="8" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding StatTopHabit}" FontSize="16" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="Любимая привычка" FontSize="11" Opacity="0.7"
+                                               TextWrapping="Wrap" />
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
@@ -251,7 +287,7 @@
                         <!-- Легенда -->
                         <StackPanel Orientation="Horizontal" Margin="28,8,0,0">
                             <TextBlock Text="Меньше" FontSize="10" Opacity="0.6" VerticalAlignment="Center" />
-                            <Border Width="14" Height="14" Margin="6,0,0,0" CornerRadius="3" Background="#EEEEEE" />
+                            <Border Width="14" Height="14" Margin="6,0,0,0" CornerRadius="3" Background="#40808080" />
                             <Border Width="14" Height="14" Margin="3,0,0,0" CornerRadius="3" Background="#D1C4E9" />
                             <Border Width="14" Height="14" Margin="3,0,0,0" CornerRadius="3" Background="#B39DDB" />
                             <Border Width="14" Height="14" Margin="3,0,0,0" CornerRadius="3" Background="#7E57C2" />
@@ -311,7 +347,10 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <Grid x:Name="SettingsRoot" Margin="0,16,0,0">
                         <StackPanel>
-                            <TextBlock Text="Напоминания" FontSize="16" FontWeight="SemiBold" />
+                            <TextBlock Text="Оформление" FontSize="16" FontWeight="SemiBold" />
+                            <CheckBox Content="Тёмная тема" IsChecked="{Binding DarkTheme}" Margin="0,10,0,0" />
+
+                            <TextBlock Text="Напоминания" FontSize="16" FontWeight="SemiBold" Margin="0,28,0,0" />
                             <TextBlock Margin="0,4,0,12" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
                                        Text="Раз в день, в указанное время, приложение напомнит о неотмеченных привычках." />
 
