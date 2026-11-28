@@ -13,6 +13,7 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private bool reminderEnabled;
     [ObservableProperty] private int reminderHour;
     [ObservableProperty] private int reminderMinute;
+    [ObservableProperty] private bool autostartEnabled;
 
     public SettingsViewModel(AppSettings settings)
     {
@@ -20,6 +21,7 @@ public partial class SettingsViewModel : ObservableObject
         reminderEnabled = settings.ReminderEnabled;
         reminderHour = settings.ReminderHour;
         reminderMinute = settings.ReminderMinute;
+        autostartEnabled = AutostartService.IsEnabled();
     }
 
     partial void OnReminderEnabledChanged(bool value)
@@ -39,4 +41,6 @@ public partial class SettingsViewModel : ObservableObject
         _settings.ReminderMinute = value;
         SettingsStore.Save(_settings);
     }
+
+    partial void OnAutostartEnabledChanged(bool value) => AutostartService.SetEnabled(value);
 }

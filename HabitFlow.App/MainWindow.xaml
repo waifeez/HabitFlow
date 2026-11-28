@@ -308,32 +308,45 @@
 
             <!-- Вкладка «Настройки» -->
             <TabItem Header="Настройки">
-                <Grid x:Name="SettingsRoot" Margin="0,16,0,0">
-                    <StackPanel>
-                        <TextBlock Text="Напоминания" FontSize="16" FontWeight="SemiBold" />
-                        <TextBlock Margin="0,4,0,12" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
-                                   Text="Раз в день, в указанное время, приложение напомнит о неотмеченных привычках." />
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid x:Name="SettingsRoot" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Напоминания" FontSize="16" FontWeight="SemiBold" />
+                            <TextBlock Margin="0,4,0,12" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
+                                       Text="Раз в день, в указанное время, приложение напомнит о неотмеченных привычках." />
 
-                        <CheckBox Content="Напоминать о неотмеченных привычках"
-                                  IsChecked="{Binding ReminderEnabled}" />
+                            <CheckBox Content="Напоминать о неотмеченных привычках"
+                                      IsChecked="{Binding ReminderEnabled}" />
 
-                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0"
-                                    IsEnabled="{Binding ReminderEnabled}">
-                            <TextBlock Text="Время:" VerticalAlignment="Center" Margin="0,0,12,0" />
-                            <ComboBox Width="60" ItemsSource="{Binding Hours}"
-                                      SelectedItem="{Binding ReminderHour}" ItemStringFormat="D2" />
-                            <TextBlock Text=":" VerticalAlignment="Center" Margin="6,0" FontSize="16" />
-                            <ComboBox Width="60" ItemsSource="{Binding Minutes}"
-                                      SelectedItem="{Binding ReminderMinute}" ItemStringFormat="D2" />
+                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0"
+                                        IsEnabled="{Binding ReminderEnabled}">
+                                <TextBlock Text="Время:" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <ComboBox Width="60" ItemsSource="{Binding Hours}"
+                                          SelectedItem="{Binding ReminderHour}" ItemStringFormat="D2" />
+                                <TextBlock Text=":" VerticalAlignment="Center" Margin="6,0" FontSize="16" />
+                                <ComboBox Width="60" ItemsSource="{Binding Minutes}"
+                                          SelectedItem="{Binding ReminderMinute}" ItemStringFormat="D2" />
+                            </StackPanel>
+
+                            <Button Content="Проверить уведомление" HorizontalAlignment="Left" Margin="0,16,0,0"
+                                    Click="TestNotification_Click" />
+
+                            <TextBlock Text="Запуск" FontSize="16" FontWeight="SemiBold" Margin="0,28,0,0" />
+                            <TextBlock Margin="0,4,0,12" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
+                                       Text="При запуске вместе с Windows приложение сразу уходит в трей, чтобы напоминания работали без открытого окна." />
+                            <CheckBox Content="Запускать вместе с Windows" IsChecked="{Binding AutostartEnabled}" />
+
+                            <TextBlock Text="Данные" FontSize="16" FontWeight="SemiBold" Margin="0,28,0,0" />
+                            <TextBlock Margin="0,4,0,12" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
+                                       Text="Выгрузка всех отметок в файл CSV, который открывается в Excel." />
+                            <Button Content="Экспорт в CSV" HorizontalAlignment="Left"
+                                    Click="ExportCsv_Click" />
+
+                            <TextBlock Margin="0,28,0,0" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
+                                       Text="При сворачивании окно уходит в системный трей. Закрыть приложение полностью можно через меню значка в трее («Выход») или кнопкой закрытия окна." />
                         </StackPanel>
-
-                        <Button Content="Проверить уведомление" HorizontalAlignment="Left" Margin="0,20,0,0"
-                                Click="TestNotification_Click" />
-
-                        <TextBlock Margin="0,24,0,0" Opacity="0.7" FontSize="12" TextWrapping="Wrap"
-                                   Text="При сворачивании окно уходит в системный трей. Чтобы напоминания работали, приложение должно оставаться запущенным. Закрыть его полностью можно через меню значка в трее («Выход») или кнопкой закрытия окна." />
-                    </StackPanel>
-                </Grid>
+                    </Grid>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
     </Grid>
