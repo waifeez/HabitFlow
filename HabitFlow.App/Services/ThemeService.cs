@@ -8,7 +8,7 @@ public static class ThemeService
     {
         var helper = new PaletteHelper();
         var theme = helper.GetTheme();
-        theme.SetBaseTheme(dark ? Theme.Dark : Theme.Light);
+        theme.SetBaseTheme(dark ? BaseTheme.Dark : BaseTheme.Light);
         helper.SetTheme(theme);
     }
 }
